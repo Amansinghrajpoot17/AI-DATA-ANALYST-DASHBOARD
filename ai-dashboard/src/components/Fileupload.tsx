@@ -24,7 +24,7 @@ export default function FileUpload() {
         type="file"
         accept=".csv"
         onChange={handleFileUpload}
-        className="cursor-pointer bg-blue-500 text-white px-4 py-2 rounded-lg shadow hover:bg-blue-600 transition"
+        className="cursor-pointer bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full shadow-xs placeholder:text-body"
       />
 
       {/* Table */}

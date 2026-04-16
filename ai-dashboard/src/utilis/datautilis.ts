@@ -18,5 +18,12 @@ return data.reduce((acc:any, item:any)=>{
 
 },{});
 };
+export const calculateSum = (data: any[], column: string) => {
+  return data.reduce((sum, row) => sum + Number(row[column] || 0), 0);
+};
+export const calculateAverage = (data: any[], column: string) => {
+  if (!data.length) return 0;
+  return calculateSum(data, column) / data.length;
+}; 
 
 
