@@ -1,39 +1,35 @@
-import { useState } from 'react';
-import FileUpload from './components/Fileupload'
-import './App.css'
-import { filterdata, groupby,calculateSum,calculateAverage } from './utilis/datautilis'
-import ChartView from './components/chart';
-export default function App(){
-    const [data, setData] = useState<any[]>([]);
+import { useState } from "react";
+import FileUpload from "./components/Fileupload";
+import ChartView from "./components/chart";
+import { groupby, calculateSum } from "./utilis/datautilis";
+import "./App.css";
 
-  const testData = [
-  { name: "Aman", city: "Delhi", sales: 100 },
-  { name: "Rahul", city: "Mumbai", sales: 200 },
-  { name: "Priya", city: "Delhi", sales: 150 },
-];
-const filtered = filterdata(testData, "city", ["Delhi"]);
+export default function App() {
+  const [data, setData] = useState<any[]>([]);
 
-const grouped = groupby(testData, "city");
+  // 🔥 Process uploaded data only
+  const grouped = groupby(data, "city");
 
-const totalSales = calculateSum(testData, "sales");
-
-const avgSales = calculateAverage(testData, "sales");
-
-
-
-console.log("Filtered:", filtered);
-console.log("Grouped:", grouped);
-console.log("Total:", totalSales);
-console.log("Average:", avgSales);
-const chartData = Object.keys(grouped).map((city) => ({
+  const chartData = Object.keys(grouped).map((city) => ({
     city,
     totalSales: calculateSum(grouped[city], "sales"),
   }));
-  return(
-    <div>
+
+  return (
+    <div className="p-6">
+      <h1 className="text-2xl font-bold mb-4">
+        AI Data Analytics Dashboard
+      </h1>
+
       <FileUpload setData={setData} />
-      <ChartView data={chartData}/>
-      
+
+      {data.length > 0 ? (
+        <ChartView data={chartData} />
+      ) : (
+        <p className="mt-4 text-gray-500">
+          Upload a CSV file to see insights
+        </p>
+      )}
     </div>
-  )
-} 
+  );
+}

@@ -1,15 +1,19 @@
 import { useState } from "react";
 // @ts-ignore
 import Papa from "papaparse";
+type Props = {
+  setData: React.Dispatch<React.SetStateAction<any[]>>;
+};
 
-export default function FileUpload() {
-  const [data, setData] = useState([]);
+export default function FileUpload({ setData }: Props) {
+  const [data, setLocalData] = useState([]);
 
   const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file= e.target.files?.[0];
     Papa.parse(file,{
       header:true,
       complete:(results:any)=>{
+        setLocalData(results.data);
         setData(results.data);
       }
     })

@@ -28,7 +28,10 @@ export default function ChartView({ data }: { data: any[] }) {
           <Tooltip />
           <Bar dataKey="totalSales" />
         </BarChart>
-         <LineChart data={data}>
+       
+      </ResponsiveContainer>
+      <ResponsiveContainer width={"100%"} height={"100%"}>
+  <LineChart data={data}>
           <CartesianGrid strokeDasharray="3 3" />
           <XAxis dataKey="city" />
           <YAxis />
