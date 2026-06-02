@@ -1,39 +1,50 @@
 import { useState } from "react";
-// @ts-ignore
-import Papa from "papaparse";
+
 type Props = {
   setData: React.Dispatch<React.SetStateAction<any[]>>;
 };
 
 export default function FileUpload({ setData }: Props) {
-  const [data, setLocalData] = useState([]);
+  const [data, setLocalData] = useState<any[]>([]);
 
-  const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file= e.target.files?.[0];
-    Papa.parse(file,{
-      header:true,
-      complete:(results:any)=>{
-        setLocalData(results.data);
-        setData(results.data);
-      }
-    })
+  const handleFileUpload = async (
+    e: React.ChangeEvent<HTMLInputElement>
+  ) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    const formData = new FormData();
+    formData.append("file", file);
+
+    try {
+      const res = await fetch("https://cautious-space-yodel-69pr4wgjj4xvfg5w-5000.app.github.dev/upload", {
+        method: "POST",
+        body: formData,
+      });
+
+      const result = await res.json();
+
+      setLocalData(result.data); // ✅ show table
+      setData(result.data);      // ✅ send to App
+    } catch (err) {
+      console.error("Upload failed", err);
+    }
   };
 
   return (
-   <div className="flex flex-col items-center justify-center p-6 bg-gray-100 rounded-2xl shadow-md w-[300px] mx-auto">
+    <div className="flex flex-col items-center justify-center p-6 bg-gray-100 rounded-2xl shadow-md w-[300px] mx-auto">
       <h2 className="text-xl font-semibold mb-4">Upload CSV</h2>
-
 
       <input
         type="file"
         accept=".csv"
         onChange={handleFileUpload}
-        className="cursor-pointer bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full shadow-xs placeholder:text-body"
+        className="cursor-pointer border rounded p-2 w-full"
       />
 
-      {/* Table */}
+      {/* Table Preview */}
       {data.length > 0 && (
-        <div className="overflow-auto">
+        <div className="overflow-auto mt-4">
           <table className="table-auto border w-full">
             <thead>
               <tr>
@@ -60,4 +71,4 @@ export default function FileUpload({ setData }: Props) {
       )}
     </div>
   );
-  }
+}

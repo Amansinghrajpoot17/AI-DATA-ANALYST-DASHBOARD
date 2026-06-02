@@ -9,11 +9,7 @@ import {
   Tooltip,
   ResponsiveContainer,
 } from 'recharts'
-  const testData = [
-  { name: "Aman", city: "Delhi", sales: 100 },
-  { name: "Rahul", city: "Mumbai", sales: 200 },
-  { name: "Priya", city: "Delhi", sales: 150 },
-];
+ 
 
 export default function ChartView({ data }: { data: any[] }) {
   return (
